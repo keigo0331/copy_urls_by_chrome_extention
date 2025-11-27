@@ -11,7 +11,15 @@
     <h1>タブURLをまとめてコピー</h1>
     <p>現在のウィンドウに開いているタブのURLを改行区切りでまとめてコピーします。</p>
     <button id="copy" type="button">コピーする</button>
-    <p id="status" aria-live="polite"></p>
+    <p id="copy-status" class="status" aria-live="polite"></p>
+
+    <hr />
+
+    <h2>URL一覧から一括で開く</h2>
+    <p>改行区切りでURLを貼り付け、「タブを開く」を押すと一気に新しいタブで開きます。</p>
+    <textarea id="url-input" placeholder="https://example.com\nhttps://example.org" rows="5"></textarea>
+    <button id="open" type="button">タブを開く</button>
+    <p id="open-status" class="status" aria-live="polite"></p>
   </main>
   <script src="popup.js" type="module"></script>
 </body>

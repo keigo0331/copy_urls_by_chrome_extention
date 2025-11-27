@@ -2,8 +2,28 @@
 body { font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
 main { width: 320px; padding: 16px; }
 h1 { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 12px 0 6px; }
 p { margin: 0 0 12px; line-height: 1.5; }
-button { width: 100%; padding: 10px 12px; font-size: 15px; border: none; border-radius: 6px; background: #111827; color: #fff; cursor: pointer; }
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
 button:hover { background: #1f2937; }
 button:active { background: #0f172a; }
-#status { min-height: 20px; color: #2563eb; }
+hr { margin: 16px 0; border: none; border-top: 1px solid #e5e7eb; }
+.status { min-height: 20px; color: #2563eb; }
