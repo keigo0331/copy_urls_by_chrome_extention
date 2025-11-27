@@ -3,6 +3,8 @@ const openButton = document.getElementById('open');
 const copyStatusEl = document.getElementById('copy-status');
 const openStatusEl = document.getElementById('open-status');
 const urlInput = document.getElementById('url-input');
+const copyActiveButton = document.getElementById('copy-active');
+const copyActiveStatusEl = document.getElementById('copy-active-status');
 
 async function copyAllTabUrls() {
   copyStatusEl.textContent = 'コピー中…';
@@ -23,6 +25,25 @@ async function copyAllTabUrls() {
   } catch (error) {
     console.error(error);
     copyStatusEl.textContent = 'コピーに失敗しました';
+  }
+}
+
+async function copyActiveTab() {
+  copyActiveStatusEl.textContent = 'コピー中…';
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab || !tab.url) {
+      copyActiveStatusEl.textContent = 'コピーできるタブがありません';
+      return;
+    }
+
+    const title = tab.title?.trim() || '';
+    const line = title ? `${title} - ${tab.url}` : tab.url;
+    await navigator.clipboard.writeText(line);
+    copyActiveStatusEl.textContent = 'コピーしました';
+  } catch (error) {
+    console.error(error);
+    copyActiveStatusEl.textContent = 'コピーに失敗しました';
   }
 }
 
@@ -74,3 +95,4 @@ async function openPastedUrls() {
 
 copyButton.addEventListener('click', copyAllTabUrls);
 openButton.addEventListener('click', openPastedUrls);
+copyActiveButton.addEventListener('click', copyActiveTab);

@@ -4,6 +4,7 @@ main { width: 320px; padding: 16px; }
 h1 { font-size: 18px; margin: 0 0 8px; }
 h2 { font-size: 16px; margin: 12px 0 6px; }
 p { margin: 0 0 12px; line-height: 1.5; }
+button + p.status { margin-top: 6px; }
 textarea {
   width: 100%;
   min-height: 110px;
